@@ -18,19 +18,19 @@ Frequently Asked Questions / commonly used features:
 ***
 
 * Q: How do I create a schematic?
-* A: You first create an area selection, and then you save that as a schematic. The [Area Selections](https://github.com/maruohon/litematica/wiki/area_selections) page describes how the area selection things works in more detail. If the selected area is large (goes outside of the loaded chunks around your player), then you will need to move around to load all the chunks once. You will get a `Missing Chunks` message at the bottom right telling you how many chunks are still missing and thus which ones you still need to move in range of.
+* A: You first create an area selection, and then you save that as a schematic. The [Area Selections](https://github.com/maruohon/litematica/wiki/Area-Selections) page describes in more detail how the area selection things work in the mod. If the selected area is large (goes outside of the loaded chunks around your player), then you will need to move around to load all the chunks once. You will get a `Missing Chunks` message at the bottom right telling you how many chunks are still missing and thus which ones you still need to move in range of.
 
 ***
 
 * Q: How do I move or rotate a loaded schematic?
-* A: This is done via the [placement configuration menu](https://github.com/maruohon/litematica/wiki/placement_configuration_menu). You can get to it via `M` -> `Schematic Placements` -> `Configure`. You can also access it by default using the hotkey `Numpad Minus`, which opens the GUI for the currently selected placement, if any. To change which placement is selected, click on one in the `Schematic Placements` list/menu, so that it has the white outline indicating that it's selected. You can also use the "tool item" and (while being in the `Schematic Placement` tool mode) middle click while looking at the placement in-world. You can also click with the tool to move the placement origin, or use `Alt + mouse scroll` to nudge the placement in the direction you are looking.
+* A: This is done via the [placement configuration menu](https://github.com/maruohon/litematica/wiki/Placement-Configuration-Menu). You can get to it via `M` -> `Schematic Placements` -> `Configure`. You can also access it by default using the hotkey `Numpad Minus`, which opens the GUI for the currently selected placement, if any. To change which placement is selected, click on one in the `Schematic Placements` list/menu, so that it has the white outline indicating that it's selected. You can also use the "tool item" and (while being in the `Schematic Placement` tool mode) middle click while looking at the placement in-world. You can also click with the tool to move the placement origin, or use `Alt + mouse scroll` to nudge the placement in the direction you are looking.
 
 ***
 
 * Q: How do I show for example just one layer of blocks?
-* A: Use the [Render Layers](https://github.com/maruohon/litematica/wiki/render_layers) menu or the related hotkeys to switch the mode and select the layer to show
+* A: Use the [Render Layers](https://github.com/maruohon/litematica/wiki/Render-Layers) menu or the related hotkeys to switch the mode and select the layer to show
 
 ***
 
 * Q: How to change blocks in the schematic?
-* A: Use the [Schematic Rebuild](https://github.com/maruohon/litematica/wiki/schematic_editing) (= Edit) mode
+* A: Use the [Edit Schematic (formerly known as Schematic Rebuild)](https://github.com/maruohon/litematica/wiki/Schematic-Editing) mode
