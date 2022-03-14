@@ -33,7 +33,8 @@ When you are finished, **change out of the Edit Schematic mode**, as otherwise i
 The 5-way overlay is like an arrow indicating in which direction the blocks in the schematic will get affected. The center region "points in" perpendicular to the surface. The operations only happen along that line of blocks for as long as there are identical block states in the schematic.
 
 ### Getting the correct block state
-* When you are replacing blocks by right clicking with the new block/item, the block state that will be used depends on where you click in the schematic. * The new block will be selected using the same rules as how blocks are placed in vanilla.
+* When you are replacing blocks by right clicking with the new block/item, the block state that will be used depends on where you click in the schematic.
+* The new block will be selected using the same rules as how blocks are placed in vanilla.
 * For example to get a bottom slab, you must click on the bottom half of the side of a block, or on the top surface of a block. To get a top slab or stair, you must click on the top half of the side of the block, or on the bottom surface of the block.
 * The confusing part may be that instead of placing the block next to what you are clicking in the schematic, the block will replace that block (and all other identical blocks if you are using the `schematicRebuildReplaceAll` hotkey).
 * It's not possible to get the correct block state of all blocks like this, if the block you get from placing it normally is not the correct state. For example you can't get opened trap doors or any waterlogged blocks or fences with the correct connections etc. like this.
