@@ -12,12 +12,7 @@ To select areas in the `Multi-Region` mode, you need to first do three things:
 
 You switch the selection mode in the middle left of the Litematica main menu. (Or in the Area Editor menu, but that has a limitation that you can't switch from `Simple` to `Multi-Region`/`Normal` mode unless you already have a selection save file open via the Area Selection Browser.)
 
-<details>
-<summary>Switching the selection mode</summary>
-
 ![litematica_area_selection_mode](https://github.com/maruohon/litematica/assets/2331050/d4f37725-ed22-4817-9a17-313192f4ac36)
-
-</details>
 
 The `Multi-Region` mode area selections are saved to their own selection/config files whatever you want to call them. This is so that you don't have to keep modifying and re-doing the sub-region boxes all the time if you need to switch between multiple builds/projects. Instead you can save each selection separately and then open it again later if you for example need to save a modified or fixed version of a schematic.
 
@@ -34,19 +29,12 @@ So do one of these:
 * Click on `From Placement` to create a new selection save file based on the currently focused Schematic Placement.
   * This will basically re-create the same area selection that was originally used for creating the schematic, except for the possible `Manual Origin` option. (TODO: I need to verify the behavior with the origin...)
 
-<details>
-<summary>Create a new selection or open an existing selection</summary>
-
 ![litematica_area_selection_browser_creating_or_opening](https://github.com/maruohon/litematica/assets/2331050/c3ac36d2-c15c-47a7-8f1a-f745cfef821b)
 
-</details>
-
-<details>
-<summary>Other Area Selection Browser functions</summary>
+<br />
 
 ![litematica_area_selection_browser_other_features](https://github.com/maruohon/litematica/assets/2331050/599a89a8-5a12-4a88-b3b3-10d4dfa532c9)
 
-</details>
 
 The `Configure` button on the area save file entries on the list will open the `Area Editor` menu for that selection. But in general I **don't recommend** using that button to open the Area Editor menu, as this way you can be editing an area that is not the currently active/focused area. Instead you should use either the `openGuiAreaSettings` hotkey (`Numpad multiply` by default), or the `Area Editor` button that is in the Litematica main menu. Both of those will always open the Area Editor for the currently active area.
 
@@ -54,22 +42,12 @@ The `Configure` button on the area save file entries on the list will open the `
 
 Use the `Area Editor` menu to create, rename, remove and control sub-regions. The default hotkey to directly open the `Area Editor` menu is `Numpad multiply`. You can also click on the `Area Editor` button in the Litematica main menu.
 
-<details>
-<summary>Area Editor button</summary>
-
 ![litematica_area_editor_button](https://github.com/maruohon/litematica/assets/2331050/c72d4de9-a697-4ee2-8639-1533c0fc0d16)
-
-</details>
 
 You can click on a sub-region from the list to focus that region to be controller by the tool item or some of the hotkeys.
 Click on `Rename` to give the regions meaningful names. You can then for example easily turn on/off the individual regions in the Schematic Placement settings if you want to build things one section at a time.
 
-<details>
-<summary>Area Editor functions</summary>
-
 ![litematica_area_editor_functions](https://github.com/maruohon/litematica/assets/2331050/c20e67c5-c175-4666-a68a-07c047ed03f4)
-
-</details>
 
 **Note:** Don't enable the `Manual Origin` option unless you know you are going to need it for something!
 
