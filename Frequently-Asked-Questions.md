@@ -4,8 +4,21 @@ The main menu of the mod opens by default with the `M` key, and the config menu 
 ***
 
 ## Litematica keybinds
-Litematica doesn't use the vanilla keybind system. It uses the custom keybind system from the `malilib` library mod, which supports multi-key keybinds and a lot more features. The hotkeys are thus only configurable via Litematica's or malilib's own config menus. Most commonly you would get to the Litematica hotkey menu with `M + C` -> `Hotkeys`. If you are using the Fabric mod loader, then you can also access these per-mod config menus via the separate [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu/) mod's mod list, using the gear button for each mod.
+Litematica doesn't use the vanilla keybind system. It uses the custom keybind system from the `malilib` library mod, which supports multi-key keybinds and a lot more features. The hotkeys are thus only configurable via Litematica's or malilib's own config menus. 
 
+A few of the default keybinds are: 
+* `M` for the main menu
+* `M + C` to directly open the Config screen
+* `M + R` to toggle on/off all **R**endering in the mod
+* `M + G` to toggle on/off just the schematic rendering (**G**host blocks)
+* `M + T` to toggle on/off the "**T**ool item" functionality (so that you can use whatever item you always have on you as the tool, and still also use it normally)
+* `M + P` to open the Schematic **P**lacements menu
+* `M + V` to open the Schematic **V**erifier
+* `M + L` to open the Material **L**ist
+* `Numpad Minus` to open the placement configuration screen for the selected placement
+* `Numpad Multiply` to open the Area Editor screen
+
+To change any of the keybinds, open to the Litematica config menu (`M + C`) and navigate to the 'Hotkeys' tab. If you are using the Fabric mod loader, then you can also access these per-mod config menus by clicking the gear button beside each mod in the [Mod Menu](https://modrinth.com/mod/modmenu/) mod's mod list.
 ***
 
 ## Loading a schematic
