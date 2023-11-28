@@ -1,6 +1,6 @@
-# List Of Options
+## List Of Options
 
-## easyPlaceMode
+### easyPlaceMode
 
 A tool that will help automatically pick block the right block from the schematic and place it in the world when holding down 'use' key on the blocks in the schematic placement.
 
@@ -10,7 +10,7 @@ A tool that will help automatically pick block the right block from the schemati
 - Allowed options: `true`, `false`
 - Game Mode: `Any`
 
-## easyPlaceFirst
+### easyPlaceFirst
 
 Determines whether Easy Place mode should place the first/closest block first from where you are looking at or the last/farthest block first.
 
@@ -20,7 +20,7 @@ Determines whether Easy Place mode should place the first/closest block first fr
 - Allowed options: `true`, `false`
 - Game Mode: `Any`
 
-## easyPlaceHoldEnabled
+### easyPlaceHoldEnabled
 
 Determines whether Easy Place mode should place blocks from the schematic when the use key is held down or if use key needs to be pressed to place each block individually.
 
@@ -30,7 +30,7 @@ Determines whether Easy Place mode should place blocks from the schematic when t
 - Allowed options: `true`, `false`
 - Game Mode: `Any`
 
-## easyPlaceSinglePlayerHandling
+### easyPlaceSinglePlayerHandling
 
 Enables Carpet mod's 'Accurate Block Placement Protocol' in single player.
 
@@ -42,7 +42,7 @@ Enables Carpet mod's 'Accurate Block Placement Protocol' in single player.
 
 > NOTE: This is recommended to be kept to `true` if you are using Easy Place in single player.
 
-## easyPlaceProtocolVersion
+### easyPlaceProtocolVersion
 
 Controls which type of Accurate Placement Protocol to use.
 There are five options:
@@ -63,7 +63,7 @@ There are five options:
 - Allowed options: `Auto`, `Version 2`, `Version 3`, `Slabs Only`, `None`
 - Game mode: `Any`
 
-## easyPlaceVanillaReach
+### easyPlaceVanillaReach
 
 Reduces player's reach distance from 6 to 4.5 so that servers don't reject placement of far away blocks.
 
@@ -73,7 +73,7 @@ Reduces player's reach distance from 6 to 4.5 so that servers don't reject place
 - Allowed options: `true`, `false`
 - Game Mode: `Any`
 
-## easyPlaceSwapInterval
+### easyPlaceSwapInterval
 
 The interval (in milliseconds) the Easy Place mode waits after swapping inventory slots and placing a block. 
 
@@ -87,13 +87,13 @@ Increasing this value will ensure that you don't place wrong blocks in case you 
 
 # Usage Instructions
 
-## Easy Place mode in single player
+### Easy Place mode in single player
 
 After loading the schematic and making a schematic placement in the world, toggle the `easyPlaceMode` option on in the Generic tab in Litematica Config Menu. Or you can also set a keybind to `easyPlaceToggle` in the Hotkeys tab to enable it that way. 
 
-## Easy Place mode in multiplayer
+### Easy Place mode in multiplayer
 
-### For Fabric servers
+#### For Fabric servers
 
 Easy Place mode uses Carpet mod's "accurate block placement" protocol to request the correct block rotation (and any other possible properties) from the server. 
 
@@ -104,7 +104,7 @@ In order for the Easy Place to be able to request the correct orientation of blo
 
 > NOTE: **Do not keep** the `easyPlaceProtocolVersion` config hard coded to `Version 2` or `Version 3` on servers that do not have CarpetExtra or Litemoretica mods.
 
-### For Non-Fabric servers
+#### For Non-Fabric servers
 
 If the server does not have either the Carpet Extra mod/ Litemoretica mod or cannot have mods at all (this includes server software like Bukkit/Spigot or any of its forks), then Easy Place won't properly rotate blocks that have different orientations.
 
