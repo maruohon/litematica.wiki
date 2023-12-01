@@ -1,3 +1,26 @@
+## Saving Schematics
+A base rule of thumb is that you want to turn off any redstone contraptions before you save a schematic. Otherwise you will get weird and annoying stuff like moving piston heads or powered observers in the schematic. You would also get (or need) the scheduled block ticks for such running redstone components to be able to paste back a working (= not broken/de-synced/stuck) contraption.
+
+There is a difference in what data is available for saving a schematic, and what data the mod is able to restore while pasting, based on whether you are in single player vs. when on a server.
+
+### Single Player
+Schematics saved in single player will contain all the NBT data of block entities and entities, and the scheduled block ticks (for example for some redstone components). In single player the mod saves the schematic directly from the integrated server's server-side world, so it has access to all the data.
+
+### Multiplayer
+The vanilla server does not send the full NBT data of block entities and entities to the clients, as the client normally doesn't need it, and it would waste a lot of network bandwidth and also server resources to keep syncing all the data all the time for no benefit. The server only sends data that the client actually needs for something, which usually means it affects the rendering of blocks or entities in some way. This is why in schematics saved from a server for example all inventories will be empty, and entities would also not contain their inventories or villager trades etc. Inventory contents are only synced to the client when you open the inventory GUI of the target object (block or entity), and the vanilla client also doesn't store those, it discards them as soon as you close the GUI again. Similarly the scheduled block ticks are never synced to the client, as the client has no need for those whatsoever.
+
+So basically by default (in the case of "any random server") you won't be able to save a schematic with any NBT data such as inventory contents in tact. If you need all the NBT data of block entities (such as inventories) or entities to be saved in the schematic, you would need to save the schematic from a single player world.
+
+There is however a mod combination which also allows you to save schematics with the block inventories in tact on servers. But this will need a mod to be present on the server side, so the default case is "no NBT when saving in multiplayer".
+If the server has the PCA extension mod for the Fabric Carpet mod, and the client has the MasaGadget mod, and the `pcaSyncProtocol` Carpet rule is enabled on the server, then you can also save schematics on that server while getting the inventory contents in the schematic. I haven't yet tested this myself, so I don't know if it also works for entities, and if it also fetches the scheduled block ticks (I doubt it?).
+* https://github.com/plusls/MasaGadget/releases
+* https://github.com/plusls/plusls-carpet-addition/releases
+
+The [Servux](https://www.curseforge.com/minecraft/mc-mods/servux) mod is also meant to get support both for saving and pasting schematics on servers while keeping all the data. No timeline or ETA yet as to when that will happen though.
+
+***
+***
+
 ## Placing Schematics
 
 Inorder to display any of the Litematica schematic and have a 'blueprint' of that schematic in your world, you need to make a Schematic Placement for it. 
@@ -68,14 +91,14 @@ The 5-way overlay is like an arrow indicating in which direction the blocks in t
   * You can then use an empty main hand in any of the edit operations to use that stored block state
   * The name of the stored block is shown on the tool HUD in the bottom left when you have an empty main hand and a block stored.
 
-## Saving the edited schematic
+### Saving the edited schematic
 * When you do any of these schematic edit operations, they only affect the copy of the schematic that is currently loaded to memory.
 * The latest versions of the mod on 1.16.5+ (and in 1.12.2) have an indicator in the `Loaded Schematics` menu for edited, unsaved schematics.
 * If you want to keep the changes, save the schematic again from the `Loaded Schematics` list, using the `Save to file` button.
 * **Don't override the original file** when saving! Some (older) versions of the mod have a bug in the schematic block container handling that can corrupt the edited schematic in certain cases when it's reloaded from file (it depends on the number of unique block states in a given sub-region in the schematic before and after the edit operation).
 * Some versions of the mod based on newer code base (as of writing this only the 1.12.2 LiteLoader version) also give you an option to update the dependent placement(s) to point to the newly saved schematic, when you save an edited schematic to a new file.
 
-## Other tips
+### Other tips
 * You can use the Render Layers to limit the range in which the blocks get added/removed/replaced. Only currently visible blocks are affected.
 * If you make a mistake or want to otherwise revert all the changes to the edited schematic, click the `Reload` button in the `Loaded Schematics` list.
 * The replacement currently always uses the exact full block state. There will be a "fuzzy replace" option later that allows you to replace a block type in any state with an (equivalent?) other block while keeping the properties (like stair orientations and connections when changing the stair type).
@@ -88,7 +111,7 @@ The 5-way overlay is like an arrow indicating in which direction the blocks in t
 Schematic pasting allows you to quickly place the entire schematic (or a part of it, still to-be-implemented/improved) to the world.
 Pasting is a creative-only operation, and it does not consume any items, or have any kind of limitations on what blocks and in what states it can place. It will (at least try to) place everything that is in the original schematic, in the exact same way they are saved in the schematic. In single player it *should be able to* usually do exactly that - place it in the exactly same state.
 
-## Quick rundown
+### Quick rundown
 So to summarize the requirements, to paste a schematic:
 * Switch to Creative mode
 * Switch to the `Paste schematic in world` "tool mode"
@@ -97,7 +120,7 @@ So to summarize the requirements, to paste a schematic:
 * Make sure the correct placement is selected (light cyan placement outline color in-world and the name is shown on the tool HUD)
 * Use the `executeOperation` hotkey to start the paste operation
 
-## Detailed requirements
+### Detailed requirements
 
 For the Paste feature to work, you need the following things:
 * You need to be in Creative mode to be able to access and use the Paste mode.
@@ -116,16 +139,16 @@ For the Paste feature to work, you need the following things:
   * You don't need to be OP if you have the permission to run the commands otherwise.
   * The actual used commands are configurable in the `Generic` config category. The command name can be changed, but (at least currently) the replacement must have the same arguments in the same order as the equivalent vanilla command.
 
-## Paste options
+### Paste options
 There are a number of config options related to the paste feature. The most common and probably the most important option is the block replace behavior option, most of the other options are only relevant when pasting on a server.
 
-### Paste block replace behavior
+#### Paste block replace behavior
 The block replace behavior option controls what blocks, if any, will get replaced when pasting the schematic blocks to the world. You can cycle the value by default with `Ctrl + M`, or change it in `Generic` -> `pasteReplaceBehavior`. The values and their effects are:
 * `None` - don't replace anything. Blocks will only get placed where there is currently air in the world.
 * `With non-air` - Only non-air blocks from the schematic will replace existing blocks in the world. In other words any air from the schematic is not placed and thus will not carve an empty room or air bubble underground or under water.
 * `All` - Everything from the schematic will get placed (if the existing block in the world is different).
 
-### Other common options
+#### Other common options
 Note that many of these options for now are only in the 1.18.1+ versions of the mod.
 
 * `commandUseWorldEdit` - instead of using the vanilla (or equivalent) `/setblock` and `/fill` commands, use the World Edit `//pos1`, `//pos2` and `//set` commands.
@@ -137,30 +160,6 @@ Note that many of these options for now are only in the 1.18.1+ versions of the 
 * `pasteNbtRestoreBehavior` - allows restoring block entity NBT data when pasting on a server. See the `Restoring block entity NBT data on a server` section
 * `pasteToMcFunctionFiles` - instead of actually placing the blocks, output all the commands to place the schematic into `*.mcfunction` files
 * `pasteUseFillCommand` - when pasting on a server, also use `/fill` commands to paste continuous regions of a single block state, instead of just individual `/setblock` commands for every block
-
-***
-
-## Single Player vs. Multiplayer
-
-There is a difference in what data is available for saving a schematic, and what data the mod is able to restore while pasting, based on whether you are in single player vs. when on a server.
-
-### Saving a schematic
-A base rule of thumb is that you want to turn off any redstone contraptions before you save a schematic. Otherwise you will get weird and annoying stuff like moving piston heads or powered observers in the schematic. You would also get (or need) the scheduled block ticks for such running redstone components to be able to paste back a working (= not broken/de-synced/stuck) contraption.
-
-#### Single Player
-Schematics saved in single player will contain all the NBT data of block entities and entities, and the scheduled block ticks (for example for some redstone components). In single player the mod saves the schematic directly from the integrated server's server-side world, so it has access to all the data.
-
-#### Multiplayer
-The vanilla server does not send the full NBT data of block entities and entities to the clients, as the client normally doesn't need it, and it would waste a lot of network bandwidth and also server resources to keep syncing all the data all the time for no benefit. The server only sends data that the client actually needs for something, which usually means it affects the rendering of blocks or entities in some way. This is why in schematics saved from a server for example all inventories will be empty, and entities would also not contain their inventories or villager trades etc. Inventory contents are only synced to the client when you open the inventory GUI of the target object (block or entity), and the vanilla client also doesn't store those, it discards them as soon as you close the GUI again. Similarly the scheduled block ticks are never synced to the client, as the client has no need for those whatsoever.
-
-So basically by default (in the case of "any random server") you won't be able to save a schematic with any NBT data such as inventory contents in tact. If you need all the NBT data of block entities (such as inventories) or entities to be saved in the schematic, you would need to save the schematic from a single player world.
-
-There is however a mod combination which also allows you to save schematics with the block inventories in tact on servers. But this will need a mod to be present on the server side, so the default case is "no NBT when saving in multiplayer".
-If the server has the PCA extension mod for the Fabric Carpet mod, and the client has the MasaGadget mod, and the `pcaSyncProtocol` Carpet rule is enabled on the server, then you can also save schematics on that server while getting the inventory contents in the schematic. I haven't yet tested this myself, so I don't know if it also works for entities, and if it also fetches the scheduled block ticks (I doubt it?).
-* https://github.com/plusls/MasaGadget/releases
-* https://github.com/plusls/plusls-carpet-addition/releases
-
-The [Servux](https://www.curseforge.com/minecraft/mc-mods/servux) mod is also meant to get support both for saving and pasting schematics on servers while keeping all the data. No timeline or ETA yet as to when that will happen though.
 
 ### Pasting
 The paste operation works very differently in single player vs. when on a server.
@@ -211,7 +210,7 @@ This way only the blocks that you actually need the data restored for will use t
 
 ***
 
-## About the paste operation
+### About the paste operation
 In single player the paste operation happens in per-chunk pieces over multiple game ticks in "later" versions of the mod. In "older" versions the paste operation happened all at once, which with larger schematics caused a massive lag spike due to light updates, and also might have required a larger amount of memory allocated for the game. (That's only really an issue with schematics that are larger than something like 100x100 blocks or so with "significant coverage".)
 
 ("Later" versions here means Litematica version `1.16.5-0.0.0-dev.20210917.192300` or later for MC 1.16.5, and `0.9.0` or later for MC 1.17+, and also the 1.12.2 LiteLoader version as of 2020-03-22 or so. So the 1.13.2 - 1.16.4 mod versions released before a yet-to-happen release in 2022 or later will always paste the entire schematic in one go in single player.)
